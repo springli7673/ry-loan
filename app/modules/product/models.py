@@ -15,7 +15,8 @@ class Product(Base, CreateAtMixin, UpdateAtMixin):
 
     # 基础信息
     name: Mapped[str] = mapped_column(String(200))
-    clause_name: Mapped[str] = mapped_column(String(300))
+    # 关联的资料文件，多份之间用 | 分隔
+    clause_name: Mapped[str] = mapped_column(Text)
     category: Mapped[str] = mapped_column(String(50))
     insurer: Mapped[str] = mapped_column(String(120))
 

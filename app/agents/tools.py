@@ -16,12 +16,14 @@ async def query_candidate_products(
     limit_per_category: int = 5
 ):
     """
-    根据险种和保费条件查询可用于推荐的候选贷款产品。当用户咨询具体贷款产品或需要贷款产品推荐时使用。
+    根据贷款类型查询可用于推荐的候选贷款产品。当用户咨询具体贷款产品或需要贷款产品推荐时使用。
 
     Args:
-        categories: 产品分类列表，可选值为 medical、critical_illness、life、accident。
-        premium_min: 最低保费上限，可选参数，只返回最低保费小于该值的产品。
-        limit_per_category: 每个险种最多返回的产品数量，可选参数，默认5。
+        categories: 贷款类型列表，可选值为 consumer（消费贷）、mortgage（住房贷款）、auto（汽车贷款）、
+            business（经营贷款）、education（助学贷款）、rural（涉农贷款）、commercial（商业用房贷款）、
+            loan（贷款通用资料，不是具体产品）。
+        premium_min: 最低贷款金额上限，可选参数，一般不传。
+        limit_per_category: 每种贷款类型最多返回的产品数量，可选参数，默认5。
     """
 
     async with AsyncSessionFactory() as session:

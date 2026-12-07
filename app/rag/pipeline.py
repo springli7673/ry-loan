@@ -66,8 +66,11 @@ class RAGPipeline:
         logger.info("RAG Pipeline 初始化完成✅️")
 
     async def ingest(self, product: Product) -> None:
-        # 1.解析并优化贷款条款
-        markdown = self._parse_and_optimize(product.clause_name)
+        # 1.解析并优化贷款资料（clause_name 可用 | 分隔多份文件）
+        markdown = "\n\n".join(
+            self._parse_and_optimize(name)
+            for name in product.clause_name.split("|")
+        )
 
         # 2.切分父块和子块
         parent_chunks, child_chunks = self._chunk(markdown, product)
@@ -79,8 +82,9 @@ class RAGPipeline:
         await self._save_parent_chunks(product.id, parent_chunks)
 
     def _parse_and_optimize(self, clause_name: str) -> str:
+        logger.info("开始解析文件", file=clause_name)
         # 1.使用MinerU解析PDF
-        file_path = Path(APP_ROOT / "data" / "raw" / "kb" / clause_name)
+        file_path = Path(APP_ROOT / "data" / "raw" / "loan" / clause_name)
         result = self._mineru.extract(str(file_path))
 
         # 2.使用大模型优化Markdown
