@@ -1,7 +1,7 @@
 [project]
 name = "agent-service"
 version = "0.1.0"
-description = "Insurance AI agent service"
+description = "Loan AI agent service"
 requires-python = ">=3.14"
 dependencies = [
     "aiostream>=0.7.1",

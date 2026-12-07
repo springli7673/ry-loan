@@ -25,9 +25,9 @@ class DatabaseSettings(EnvSettings):
     """数据库连接相关设置"""
     host: str = Field(alias="DB_HOST", default="localhost")
     port: int = Field(alias="DB_PORT", default=5432)
-    name: str = Field(alias="DB_NAME", default="insurance")
-    user: str = Field(alias="DB_USER", default="insurance")
-    password: str = Field(alias="DB_PASSWORD", default="insurance123")
+    name: str = Field(alias="DB_NAME", default="loan")
+    user: str = Field(alias="DB_USER", default="loan")
+    password: str = Field(alias="DB_PASSWORD", default="loan123")
     echo: bool = Field(alias="DB_ECHO", default=False)
     pool_size: int = Field(alias="DB_POOL_SIZE", default=5)
     max_overflow: int = Field(alias="DB_MAX_OVERFLOW", default=10)

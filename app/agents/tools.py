@@ -9,14 +9,14 @@ from app.modules.product.service import ProductService
 
 
 @tool
-# 查询候选保险产品
+# 查询候选贷款产品
 async def query_candidate_products(
     categories: list[str],
     premium_min: Decimal | None = None,
     limit_per_category: int = 5
 ):
     """
-    根据险种和保费条件查询可用于推荐的候选保险产品。当用户咨询具体保险产品或需要保险产品推荐时使用。
+    根据险种和保费条件查询可用于推荐的候选贷款产品。当用户咨询具体贷款产品或需要贷款产品推荐时使用。
 
     Args:
         categories: 产品分类列表，可选值为 medical、critical_illness、life、accident。
@@ -39,23 +39,23 @@ async def query_candidate_products(
 
 
 @tool
-# 查询保险产品条款
+# 查询贷款产品条款
 async def query_product_clause(
         query: str,
         k: int,
         product_id: int,
 ) -> str:
-    """查询指定保险产品的条款内容。
+    """查询指定贷款产品的条款内容。
 
     Args:
-        query: 需要从保险条款中查询的问题。
-        product_id: 保险产品ID。
+        query: 需要从贷款条款中查询的问题。
+        product_id: 贷款产品ID。
     """
     from app.rag import retriever
 
     chunks = await retriever.retrieve(query, k, product_id)
     if not chunks:
-        return "没有查询到相关保险条款。"
+        return "没有查询到相关贷款条款。"
 
     return "\n\n".join(
         f"章节：{' > '.join(chunk.section_path)}\n"

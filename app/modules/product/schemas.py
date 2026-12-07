@@ -3,7 +3,7 @@ from pydantic import field_validator
 from app.common.schemas import BaseSchema
 
 class ProductResponse(BaseSchema):
-    """保险产品响应结果"""
+    """贷款产品响应结果"""
 
     id: int
     name: str

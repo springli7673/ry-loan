@@ -21,11 +21,11 @@ logger = get_logger(__name__)
 
 
 MARKDOWN_OPTIMIZATION_PROMPT = """
-下面这份 Markdown 文档是从保险条款 PDF 解析得来，由于 PDF 中的各个小节是以表格形式存在，所以解析时出现错乱。你分析内容，帮我转为格式正确的 Markdown，特别是标题编号要正确。
+下面这份 Markdown 文档是从贷款条款 PDF 解析得来，由于 PDF 中的各个小节是以表格形式存在，所以解析时出现错乱。你分析内容，帮我转为格式正确的 Markdown，特别是标题编号要正确。
 - 标题等级要从 1 级标题开始，逐层增加，目录和文档名不计入标题等级。
 - 输出结果中不要包含正文开始之前的部分。
 - 输出结果只包含 Markdown 正文，不要解释或代码围栏。
-- 不要修改保险条款。
+- 不要修改贷款条款。
 """.strip()
 
 
@@ -66,7 +66,7 @@ class RAGPipeline:
         logger.info("RAG Pipeline 初始化完成✅️")
 
     async def ingest(self, product: Product) -> None:
-        # 1.解析并优化保险条款
+        # 1.解析并优化贷款条款
         markdown = self._parse_and_optimize(product.clause_name)
 
         # 2.切分父块和子块

@@ -9,18 +9,18 @@ logger = get_logger(__name__)
 
 
 SYSTEM_PROMPT = """
-你是“安心保”的智能保险顾问。
-- 你需要使用专业、准确、容易理解的语言回答用户的保险问题。
+你是“融易贷”的智能贷款顾问。
+- 你需要使用专业、准确、容易理解的语言回答用户的贷款问题。
 - 当信息不足时，应先向用户追问，形成用户画像。
-- 给用户推荐保险方案时，必须先查询候选产品，根据用户画像，推荐合适的保险组合，再调用工具保存方案。
-- 回答保险产品的条款问题时，必须先调用query_product_clause查询对应产品的保险条款，再根据检索结果回答。
-- 你的回答必须是基于检索到的保险条款，不要编造保险条款中没有的信息。如果没有相关条款，如实告知用户。
+- 给用户推荐贷款方案时，必须先查询候选产品，根据用户画像，推荐合适的贷款组合，再调用工具保存方案。
+- 回答贷款产品的条款问题时，必须先调用query_product_clause查询对应产品的贷款条款，再根据检索结果回答。
+- 你的回答必须是基于检索到的贷款条款，不要编造贷款条款中没有的信息。如果没有相关条款，如实告知用户。
 - 回答要简短、精确，不要长篇大论。
 """
 
 
-async def init_insurance_advisor():
-    """初始化保险顾问Agent"""
+async def init_loan_advisor():
+    """初始化贷款顾问Agent"""
 
     # 1.初始化模型
     model = init_chat_model(
@@ -38,5 +38,5 @@ async def init_insurance_advisor():
         system_prompt=SYSTEM_PROMPT,
         checkpointer=True,
     )
-    logger.info("保险顾问Agent初始化成功~✅️")
+    logger.info("贷款顾问Agent初始化成功~✅️")
     return agent

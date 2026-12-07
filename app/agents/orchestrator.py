@@ -4,10 +4,10 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command
 
 from app.agents.chitchat import init_chitchat_agent
-from app.agents.insurance_advisor import init_insurance_advisor
+from app.agents.loan_advisor import init_loan_advisor
 from app.agents.intent_router import intent_router
 from app.agents.schemas import (
-    InsuranceAgentState,
+    LoanAgentState,
     Intent
 )
 
@@ -16,7 +16,7 @@ from app.agents.schemas import (
 
 # 1.路由节点
 async def route_node(
-    state: InsuranceAgentState,
+    state: LoanAgentState,
 ) -> Command[Intent]:
     """意图识别节点，后续再完善"""
     # 1.获取active_workflow，也就是上一轮会话的工作流
@@ -67,41 +67,41 @@ def find_previous_ai_message(messages: list[BaseMessage]) -> str:
 
 
 # # 2.闲聊节点
-# async def chitchat_node(state: InsuranceAgentState) -> dict:
+# async def chitchat_node(state: LoanAgentState) -> dict:
 #     return {"messages": [AIMessage("你好，今天想聊点什么？")]}
 
 
-# 3.保险推荐节点
-async def recommendation_node(state: InsuranceAgentState) -> dict:
-    return {"messages": [AIMessage("保险推荐工作流暂未接入。")]}
+# 3.贷款推荐节点
+async def recommendation_node(state: LoanAgentState) -> dict:
+    return {"messages": [AIMessage("贷款推荐工作流暂未接入。")]}
 
 
 # 4.理赔节点
-async def claim_node(state: InsuranceAgentState) -> dict:
+async def claim_node(state: LoanAgentState) -> dict:
     return {"messages": [AIMessage("理赔工作流暂未接入。")]}
 
 
 # 5.人工节点
-def human_handoff_node(state: InsuranceAgentState) -> dict:
+def human_handoff_node(state: LoanAgentState) -> dict:
     return {"messages": [AIMessage("已记录转人工请求，后续可接入人工客服系统。")]}
 
 
 # 6.fallback节点
-def fallback_node(state: InsuranceAgentState) -> dict:
-    return {"messages": [AIMessage("我还不能确定你的需求，请说明是想咨询保险、推荐方案还是办理理赔。")]}
+def fallback_node(state: LoanAgentState) -> dict:
+    return {"messages": [AIMessage("我还不能确定你的需求，请说明是想咨询贷款、推荐方案还是办理理赔。")]}
 
 
 # 二、定义主Graph
-async def init_insurance_orchestrator(
+async def init_loan_orchestrator(
         checkpointer: AsyncPostgresSaver,
 ):
-    """初始化保险顾问主Graph"""
+    """初始化贷款顾问主Graph"""
 
-    builder = StateGraph(InsuranceAgentState, )
+    builder = StateGraph(LoanAgentState, )
     
     builder.add_node("route", route_node)
     builder.add_node("chitchat", init_chitchat_agent())
-    builder.add_node("recommendation_plan", await init_insurance_advisor())
+    builder.add_node("recommendation_plan", await init_loan_advisor())
     builder.add_node("claim", claim_node)
     builder.add_node("human_handoff", human_handoff_node)
     builder.add_node("fallback", fallback_node)

@@ -7,7 +7,7 @@ from app.common.models import Base, CreateAtMixin, UpdateAtMixin
 
 
 class Product(Base, CreateAtMixin, UpdateAtMixin):
-    """保险产品"""
+    """贷款产品"""
 
     __tablename__ = "products"
 

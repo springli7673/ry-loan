@@ -7,7 +7,7 @@ import uvicorn
 from fastapi import FastAPI
 from starlette.responses import JSONResponse
 
-from app.agents.orchestrator import init_insurance_orchestrator
+from app.agents.orchestrator import init_loan_orchestrator
 from app.core.config import settings
 from app.core.exceptions import ApplicationError
 from app.core.logging import configure_logging, get_logger
@@ -32,8 +32,8 @@ async def lifespan(app: FastAPI):
         await check_database()
         #初始化检查点
         checkpointer=await init_checkpointer()
-        #初始化保险顾问Agent
-        app.state.agent = await init_insurance_orchestrator(checkpointer)
+        #初始化贷款顾问Agent
+        app.state.agent = await init_loan_orchestrator(checkpointer)
         yield
     finally:
         #关闭RAG资源

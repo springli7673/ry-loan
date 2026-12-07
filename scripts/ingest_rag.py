@@ -27,7 +27,7 @@ def create_vector_store() -> Milvus:
     )
     return Milvus(
         embedding_function=embeddings,
-        collection_name="insurance_collection",
+        collection_name="loan_collection",
         builtin_function=BM25BuiltInFunction(
             analyzer_params={"type": "chinese"}
         ),
@@ -53,7 +53,7 @@ async def main() -> None:
 
         for index, product in enumerate(products, start=1):
             logger.info(
-                "开始处理保险产品",
+                "开始处理贷款产品",
                 progress=f"{index}/{len(products)}",
                 product_id=product.id,
                 product_name=product.name,

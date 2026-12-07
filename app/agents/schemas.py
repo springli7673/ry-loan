@@ -20,8 +20,8 @@ class RouteResult(BaseModel):
     reason: str = Field(description="判断该意图的理由")
 
 
-class InsuranceAgentState(MessagesState):
-    """保险顾问主Graph状态"""
+class LoanAgentState(MessagesState):
+    """贷款顾问主Graph状态"""
 
     previous_workflow: Intent
     active_workflow: Intent
