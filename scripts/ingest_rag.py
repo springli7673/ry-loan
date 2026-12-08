@@ -15,6 +15,7 @@ from app.infra.database import close_database, AsyncSessionFactory
 from app.modules.product.models import Product
 from app.modules.product.repository import ProductRepository
 from app.rag.pipeline import RAGPipeline
+from app.rag.repository import ParentChunkRepository
 
 
 logger = get_logger(__name__)
@@ -52,6 +53,20 @@ async def main() -> None:
         logger.info("开始构建RAG知识库", product_count=len(products))
 
         for index, product in enumerate(products, start=1):
+            # 已入库的产品直接跳过，避免中断后重跑时重复解析
+            async with AsyncSessionFactory() as session:
+                done = await ParentChunkRepository(session).count_by_product_id(
+                    product.id
+                )
+            if done > 0:
+                logger.info(
+                    "已入库，跳过",
+                    progress=f"{index}/{len(products)}",
+                    product_id=product.id,
+                    parent_chunk_count=done,
+                )
+                continue
+
             logger.info(
                 "开始处理贷款产品",
                 progress=f"{index}/{len(products)}",

@@ -1,5 +1,5 @@
 from sqlalchemy import delete
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.rag.models import ParentChunk
@@ -16,6 +16,14 @@ class ParentChunkRepository:
                 ParentChunk.product_id == product_id
             )
         )
+
+    async def count_by_product_id(self, product_id: int) -> int:
+        result = await self.session.scalar(
+            select(func.count()).select_from(ParentChunk).where(
+                ParentChunk.product_id == product_id
+            )
+        )
+        return result or 0
 
     def add_all(self, parent_chunks: list[ParentChunk]) -> None:
         self.session.add_all(parent_chunks)
