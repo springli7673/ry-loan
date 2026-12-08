@@ -44,6 +44,9 @@ class RAGPipeline:
             api_key=settings.llm.api_key,
             temperature=0,
             max_tokens=10000,
+            # 合同整理要输出一万多字，非流式请求会长时间无响应，改为流式接收
+            streaming=True,
+            timeout=600,
             extra_body={"enable_thinking": False},
         )
 
