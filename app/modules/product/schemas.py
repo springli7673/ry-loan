@@ -11,8 +11,8 @@ class ProductResponse(BaseSchema):
     category: str
     insurer: str
 
-    # 数据库允许为空，这里要求必填
-    image_url: str
+    # 贷款产品没有配图，数据库里为空，前端会显示分类名代替图片
+    image_url: str | None
     description: str
 
     min_premium: Decimal | None
